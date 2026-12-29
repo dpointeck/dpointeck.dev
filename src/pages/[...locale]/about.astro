@@ -1,5 +1,5 @@
 ---
-import Band from '../../components/Band.astro'
+import Sundial from '../../components/Sundial.astro'
 import Layout from '../../layouts/Layout.astro'
 import { getLocalePaths } from '../../i18n'
 
@@ -13,7 +13,10 @@ const de = locale === 'de'
   title={de ? 'Über mich' : 'About'} locale={locale}
   description={de ? "Servus! Ich bin Daniel Pointecker, Webentwickler und Autodidakt aus Schärding in Oberösterreich. Ich mache seit 2014 Websites" : "Hi there! I'm Daniel Pointecker. I'm a self taught web developer from Schärding, Upper Austria. I'm making websites since 2014"}
 >
-  <Band><h1>{de ? 'Über mich' : 'About'}</h1></Band>
+  <div class="band wall">
+    <h1>{de ? 'Über mich' : 'About'}</h1>
+    <Sundial locale={locale} />
+  </div>
   <div class="prose">{de ? (<>
 <h2>Servus! Ich bin Daniel Pointecker</h2>
 <p>Ich bin Softwareentwickler aus dem malerischen Schärding in Oberösterreich und habe mir das Programmieren selbst beigebracht. 2014 bin ich in die Webentwicklung eingestiegen und lerne seither ständig dazu.</p>

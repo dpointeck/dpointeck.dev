@@ -38,6 +38,23 @@ build converts them to WebP, limits their width and shows them as big pixels
 until they have loaded. Images from other sites and from `public/` stay as they
 are.
 
+## Sundial
+
+The logo on the about page is a sundial on a south wall in Schärding. Its
+shadows come from `sundial/sundial.blood`, a scene for
+[Bloodshot](https://github.com/anomalyco/bloodshot), and are part of the repo as
+images in `src/images/sundial/`. Only a change to the scene needs a new render,
+which takes about half an hour on two CPU cores. In a checkout of Bloodshot,
+after its [setup](https://github.com/anomalyco/bloodshot/blob/main/docs/setup.md):
+
+```bash
+cp <this repo>/sundial/sundial.blood src/examples/flagship/
+./scripts/bloodshot build sundial
+./target/sundial --size 560x448 --scale 1 --negative --stills target/frames \
+  --at "$(seq -s, -f 'f%g' 0 259)"
+uv run <this repo>/sundial/sheets.py target/frames
+```
+
 ## Deployment
 
 `./deploy.sh` builds the site and copies it to `/var/www/daniel-pointecker` on

@@ -1,0 +1,115 @@
+/// The logo of daniel-pointecker.net as a sundial on a south wall in Schärding.
+/// One frame per sun position: SLOTS hour angles for each of DAYS declinations,
+/// then one frame without sun. The site reads them as linear EXR, see sheets.py.
+namespace bloodshot.sundial
+
+priv const LATITUDE: f32 = 48.457
+priv const DAYS: u64 = 7
+priv const SLOTS: u64 = 37
+priv const TILT: f32 = 23.44
+
+priv fn v(x: f32, y: f32, z: f32) -> bloodshot.V3 { bloodshot.v3(x, y, z) }
+priv fn rad(degrees: f32) -> f32 { degrees * std.f32.PI / 180.0 }
+
+/// Towards the sun. The wall faces south (+z), so east (+x) is on the right.
+priv fn sun(frame: u64) -> bloodshot.V3 {
+    let day = (frame / SLOTS).to_f32()
+    let slot = (frame % SLOTS).to_f32()
+    let d = rad(-TILT + 2.0 * TILT * day / (DAYS - 1).to_f32())
+    let h = rad((slot - 18.0) * 5.0)
+    let l = rad(LATITUDE)
+    v(-std.f32.cos(d) * std.f32.sin(h)
+      std.f32.sin(l) * std.f32.sin(d) + std.f32.cos(l) * std.f32.cos(d) * std.f32.cos(h)
+      std.f32.sin(l) * std.f32.cos(d) * std.f32.cos(h) - std.f32.cos(l) * std.f32.sin(d))
+}
+
+/// A corner of the triangle, moved outwards by `grow`. In units of the logo's
+/// 64 pixel drawing, around the pin at (32, 38), y up.
+priv fn corners(top: f32, bottom: f32, half: f32, grow: f32) -> Vec<bloodshot.Point2> {
+    let height = bottom - top
+    let side = std.f32.sqrt(half * half + height * height)
+    let r = half * height / (half + side)
+    let k = (r + grow) / r
+    let cy = bottom - r
+    let out: Vec<bloodshot.Point2> = Vec.with_capacity(3)
+    out.push(bloodshot.pt2(-half * k, 38.0 - (cy + (bottom - cy) * k)))
+    out.push(bloodshot.pt2(half * k, 38.0 - (cy + (bottom - cy) * k)))
+    out.push(bloodshot.pt2(0.0, 38.0 - (cy + (top - cy) * k)))
+    move out
+}
+
+priv fn frame3d(top: f32, bottom: f32, half: f32, depth: f32) -> bloodshot.Mesh3D {
+    let holes: Vec<Vec<bloodshot.Point2>> = Vec.with_capacity(1)
+    holes.push(corners(top, bottom, half, -1.25))
+    bloodshot.Mesh3D.extrude_polygon(corners(top, bottom, half, 1.25), holes, bloodshot.ExtrudeOptions {
+        depth, bevel: 0.3, bevel_segments: 3u32, centered: false
+    })
+}
+
+@derive(Copy)
+pub struct Wall {
+    priv outer: bloodshot.MeshId
+    priv middle: bloodshot.MeshId
+    priv inner: bloodshot.MeshId
+    priv pin: bloodshot.MeshId
+    priv panel: bloodshot.MeshId
+}
+
+impl bloodshot.Painter for Wall {
+    fn draw(w: Wall, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut view: ui.View<bloodshot.PreviewMsg>) {
+        view.stack("wall", ui.Box { w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut _view =>
+            let frame = (sample.t_ns * 60 + 500000000) / 1000000000
+            let center = v(0.0, -6.0, 0.0)
+            let camera = bloodshot.Camera3D.photograph(center.add(v(0.0, 0.0, 300.0)), center, 300.0, 80.0, 300.0, 0.0)
+            stage.scene3d.begin(camera, bloodshot.Trace3D {
+                spp: 40u32, bounces: 4u32, denoise_passes: 2u32, sample_key: .Some(7u64)
+                environment: v(0.3, 0.3, 0.3)
+            })
+            let plaster = bloodshot.Material3D { albedo: v(0.7, 0.7, 0.7), roughness: 1.0 }
+            let flat = bloodshot.Transform3D {}
+            stage.scene3d.instance(w.panel, bloodshot.Transform3D {
+                origin: v(0.0, 0.0, 0.0), x: v(900.0, 0.0, 0.0), y: v(0.0, 900.0, 0.0), z: v(0.0, 0.0, 1.0)
+            }, plaster)
+            stage.scene3d.instance(w.outer, flat, plaster)
+            stage.scene3d.instance(w.middle, flat, plaster)
+            stage.scene3d.instance(w.inner, flat, plaster)
+            stage.scene3d.instance(w.pin, bloodshot.Transform3D {
+                origin: v(0.0, 0.0, 12.0), x: v(1.0, 0.0, 0.0), y: v(0.0, 0.0, 1.0), z: v(0.0, -1.0, 0.0)
+            }, plaster)
+            let s = sun(frame)
+            if frame < DAYS * SLOTS && s.y > 0.0 && s.z > 0.0 {
+                // Low sun is weaker, through more air.
+                let power = 4.2 * std.f32.exp(-0.12 / std.f32.max(s.y, 0.02))
+                stage.scene3d.directional(w.panel, s.mul(-1.0), 0.6, v(power, power, power))
+            }
+        }
+    }
+}
+
+priv fn film() -> bloodshot.Scene<Wall> fails { bloodshot.Error } {
+    let g = bloodshot.Geometry3D {}
+    let wall = Wall {
+        outer: g.add(frame3d(8.58, 55.09, 28.76, 1.5))
+        middle: g.add(frame3d(16.0, 50.0, 22.0, 3.0))
+        inner: g.add(frame3d(24.0, 45.0, 14.0, 4.5))
+        pin: g.add(bloodshot.Mesh3D.cylinder(1.3, 24.0, 48, true))
+        panel: g.add(bloodshot.Mesh3D.panel())
+    }
+    let seq = bloodshot.Seq.new()
+    let _ = seq.beat("Winter")
+    seq.seek(bloodshot.ms(4400))
+    bloodshot.Scene<Wall> {
+        title: "Sundial", duration_ns: bloodshot.ms(4400), rig: move wall, geometry: move g
+        spec: bloodshot.CanvasSpec.hd1080p60(), tl: seq.compile_timeline()?, audio: []
+    }
+}
+
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        try {
+            bloodshot.run_cli(film()?)
+        } catch {
+            e => { std.sys.Stdio.eprintln("Sundial: ${e.detail}"); 1u8 }
+        }
+    }
+}

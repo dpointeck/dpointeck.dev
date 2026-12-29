@@ -17,6 +17,8 @@ framework, built with pnpm. See README.md for the commands, posts and deployment
 - `src/pixelate.ts`, `src/components/PixelImage.astro`: the pixels that images
   start as, in posts and on pages.
 - `src/components/Daniel.astro`: Daniel behind his notebook on the start page.
+- `src/components/Sundial.astro`: the logo as a sundial on the about page.
+  `sundial/` holds the 3D scene of its shadows, see README.md.
 - `src/data/uses.yml`: the lists on the uses page.
 - `server/Caddyfile`, `deploy.sh`: hosting.
 
