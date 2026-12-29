@@ -1,0 +1,56 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import { getLocalePaths } from '../../i18n'
+
+export const getStaticPaths = getLocalePaths
+const { locale } = Astro.props
+const de = locale === 'de'
+
+---
+
+<Layout
+  title={de ? 'Datenschutz' : 'Privacy Policy'} locale={locale}
+  description={de ? "In dieser Datenschutzerklärung erfährst du, welche Daten wir erheben, wofür wir sie verwenden und welche Rechte du hast." : "This Privacy Policy provides information about which data we collect, what we use it for and which rights you have."}
+>
+  <div class="band"><h1>{de ? 'Datenschutz' : 'Privacy Policy'}</h1></div>
+  <div class="prose">{de ? (<>
+<p>Diese Seite setzt keine Cookies und zeigt keine Werbung. Ob du sie hell oder dunkel haben willst, merkt sich nur dein Browser. Ganz ohne Daten geht es aber nicht, hier steht, welche das sind.</p>
+<h2>Besuch</h2>
+<p>Die Seite liegt auf meinem Server beim deutschen Anbieter netcup GmbH. Rufst du sie auf, verarbeitet er technische Daten wie deine IP-Adresse, damit die Seite bei dir ankommt und sicher läuft. Das ist mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Zugriffe protokolliert der Server nicht. Nur bei einem Fehler kann deine IP-Adresse im Fehlerprotokoll landen, bis alte Einträge überschrieben werden.</p>
+<h2>Statistik mit Fathom</h2>
+<p>Ich möchte wissen, welche Seiten gelesen werden, damit ich die Website verbessern kann. Dafür verwende ich Fathom Analytics von Conva Ventures Inc. aus Kanada. Das ist mein berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).</p>
+<p>Öffnest du eine Seite, bekommt Fathom ihre Adresse, die Seite, von der du kommst, deine IP-Adresse und die Kennung deines Browsers. Aus IP-Adresse und Browserkennung berechnet Fathom eine Prüfsumme, die nur für diese Website gilt und sich jeden Tag ändert. So lassen sich Besuche zählen, ohne dass Fathom Cookies setzt oder dich auf anderen Websites verfolgt.</p>
+<p>Gespeichert werden die Prüfsumme und Angaben wie Seite, Zeitpunkt, Browser, Gerät und Land. Bei Besuchen aus der EU wird die IP-Adresse laut Fathom auf Servern in der EU umgewandelt und gelangt nicht in die USA. Die Statistik selbst liegt auf Servern in den USA. Nur bei Zugriffen, die Fathom für Bots hält, speichert es auch die IP-Adresse. Mehr dazu steht in Fathoms <a href="https://usefathom.com/data">Beschreibung der Datenverarbeitung</a> und im <a href="https://usefathom.com/legal/dpa">Vertrag zur Auftragsverarbeitung</a>.</p>
+<h2>Deine Rechte</h2>
+<p>Du kannst Auskunft über deine Daten verlangen und sie berichtigen, löschen oder einschränken lassen. Wo ich mich auf mein berechtigtes Interesse stütze, kannst du widersprechen. Ein Mail an mich genügt. Glaubst du, dass ich mit deinen Daten falsch umgehe, kannst du dich bei der <a href="https://dsb.gv.at">Österreichischen Datenschutzbehörde</a> beschweren.</p>
+<h2>Verantwortlich für diese Seite</h2>
+<p>Daniel Pointecker</p>
+<h3>Adresse</h3>
+<p>Daniel Pointecker<br />Großwaging 10<br />4776 Diersbach<br />ÖSTERREICH</p>
+<p>E-Mail: <a href="mailto:daniel.pointecker@hey.com">daniel.pointecker@hey.com</a></p>
+</>) : (<>
+    <p>This site sets no cookies and shows no ads. Whether you prefer it light or dark is remembered only by your browser. It can't do without any data though, and this page says what that is.</p>
+<h2>Your visit</h2>
+<p>The site runs on my server at the German provider netcup GmbH. When you open it, the server processes technical data such as your IP address, so that the page reaches you and runs securely. This is my legitimate interest (Art. 6(1)(f) GDPR). The server keeps no access log. Only when something goes wrong can your IP address end up in the error log, until old entries are overwritten.</p>
+<h2>Statistics with Fathom</h2>
+<p>I want to know which pages are read, so that I can improve the site. For this I use Fathom Analytics by Conva Ventures Inc. from Canada. This is my legitimate interest (Art. 6(1)(f) GDPR).</p>
+<p>When you open a page, Fathom receives its address, the page you came from, your IP address and your browser's user agent. From the IP address and the user agent, Fathom calculates a checksum that is valid only for this site and changes every day. This way visits can be counted without Fathom setting cookies or following you on other sites.</p>
+<p>Fathom stores the checksum and details such as the page, time, browser, device and country. For visits from the EU, Fathom says that it converts the IP address on servers in the EU and that the address doesn't reach the USA. The statistics themselves are stored on servers in the USA. Only for requests that Fathom takes for bots does it store the IP address too. Read more in Fathom's <a href="https://usefathom.com/data">data journey</a> and its <a href="https://usefathom.com/legal/dpa">data processing agreement</a>.</p>
+<h2>Your rights</h2>
+<p>You can ask for access to your data and have it corrected, deleted or restricted. Where I rely on my legitimate interest, you can object. An email to me is enough. If you think I handle your data wrongly, you can complain to the <a href="https://dsb.gv.at">Austrian data protection authority</a>.</p>
+    <h2>Responsible for this site</h2>
+    <p>Daniel Pointecker</p>
+    <h3>Address</h3>
+    <p>
+      Daniel Pointecker<br />
+      Großwaging 10<br />
+      4776 Diersbach<br />
+      AUSTRIA
+    </p>
+    <p>
+      email: <a href="mailto:daniel.pointecker@hey.com"
+        >daniel.pointecker@hey.com</a
+      >
+    </p>
+  </>)}</div>
+</Layout>

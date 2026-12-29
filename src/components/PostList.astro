@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import { isoDate } from '../posts'
+
+interface Props {
+  posts: CollectionEntry<'posts'>[]
+}
+---
+
+<ul class="posts">
+  {
+    Astro.props.posts.map(({ id, data }) => (
+      <li>
+        <a href={`/journal/${id}`}>
+          <time datetime={isoDate(data.date)}>{isoDate(data.date)}</time>
+          <span lang="en">{data.title}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>

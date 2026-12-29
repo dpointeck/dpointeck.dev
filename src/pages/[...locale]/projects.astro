@@ -1,0 +1,37 @@
+---
+import PixelImage from '../../components/PixelImage.astro'
+import Layout from '../../layouts/Layout.astro'
+import { projects } from '../../projects'
+import { getLocalePaths } from '../../i18n'
+
+export const getStaticPaths = getLocalePaths
+const { locale } = Astro.props
+const de = locale === 'de'
+
+---
+
+<Layout title={de ? 'Projekte' : 'Projects'} description={de ? 'Software, die ich baue: Flotti und Tika' : 'Software I build: Flotti and Tika'} locale={locale}>
+  <div class="band"><h1>{de ? 'Projekte' : 'Projects'}</h1></div>
+  {
+    projects.map(({ id, name, stack, url, image, [locale]: { tagline, text, alt } }) => (
+      <section class="project" id={id}>
+        <PixelImage
+          src={image}
+          alt={alt}
+          sizes="(max-width: 60rem) 90vw, 55vw"
+        />
+        <div>
+          <h2>{name}</h2>
+          <p class="tagline">{tagline}</p>
+          <p>{text}</p>
+          <p class="stack">{stack.join(' · ')}</p>
+          {url && (
+            <a class="more" href={url}>
+              {new URL(url).hostname.replace('www.', '')} →
+            </a>
+          )}
+        </div>
+      </section>
+    ))
+  }
+</Layout>

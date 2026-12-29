@@ -1,0 +1,133 @@
+---
+import '../styles/global.css'
+import bold from '../fonts/GreycliffCF-Bold.woff2?url'
+import regular from '../fonts/GreycliffCF-Regular.woff2?url'
+import ThemeSwitcher from '../components/ThemeSwitcher.astro'
+import Triangles from '../components/Triangles.astro'
+import { type Locale, localize, ui } from '../i18n'
+
+interface Props {
+  title: string
+  description?: string
+  index?: boolean
+  /** The language of a page that exists in both, English-only ones omit it. */
+  locale?: Locale
+}
+const { title, description, index = true, locale } = Astro.props
+const lang = locale ?? 'en'
+const t = ui[lang]
+const pages = ['about', 'projects', 'journal', 'uses'] as const
+const { origin } = Astro.site!
+// The path of the English version, without a slash at the end.
+const path = Astro.url.pathname.replace(/^\/de(?=\/|$)/, '').replace(/\/$/, '')
+const url = (to: Locale) => origin + localize(path || '/', to).replace(/\/$/, '')
+const other = lang === 'en' ? 'de' : 'en'
+// Posts exist only in English, so their switch leads to the German journal.
+const otherPage = locale
+  ? localize(path || '/', other)
+  : localize(path.startsWith('/journal/') ? '/journal' : '/', other)
+---
+
+<!doctype html>
+<html lang={lang} data-theme="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {
+      index ? (
+        <link rel="canonical" href={url(lang)} />
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+    {
+      locale && (
+        <>
+          <link rel="alternate" hreflang="en" href={url('en')} />
+          <link rel="alternate" hreflang="de" href={url('de')} />
+          <link rel="alternate" hreflang="x-default" href={url('en')} />
+        </>
+      )
+    }
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={regular} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bold} as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      // Before the first paint, so that a saved theme doesn't flash.
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') || 'system'
+    </script>
+    <script
+      is:inline
+      defer
+      src="https://cdn.usefathom.com/script.js"
+      data-site="AOWXDBIK"
+      data-included-domains="www.daniel-pointecker.net"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href={localize('/', lang)} aria-label={`Daniel Pointecker, ${t.home}`}>
+        <Triangles />
+        <span>daniel pointecker</span>
+      </a>
+      <nav aria-label={t.main}>
+        {
+          pages.map((page) => (
+            <a
+              href={localize(`/${page}`, lang)}
+              aria-current={
+                path === `/${page}`
+                  ? 'page'
+                  : path.startsWith(`/${page}/`)
+                    ? 'true'
+                    : undefined
+              }
+            >
+              {t[page]}
+            </a>
+          ))
+        }
+      </nav>
+      <a
+        class="language"
+        href={otherPage}
+        lang={other}
+        hreflang={other}
+        aria-label={other === 'de' ? 'Deutsch' : 'English'}
+      >
+        {other.toUpperCase()}
+      </a>
+      <ThemeSwitcher />
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <a href="https://github.com/dpointeck">GitHub</a>
+      <a href={localize('/site-notice', lang)}>{t.siteNotice}</a>
+      <a href={localize('/privacy-policy', lang)}>{t.privacy}</a>
+    </footer>
+  </body>
+</html>
+
+<script>
+  // Images turn from pixels into the real thing once they scroll into view.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (!isIntersecting) continue
+        observer.unobserve(target)
+        const image = target as HTMLImageElement
+        const show = () => image.classList.add('shown')
+        // Shows a broken image as well, for its alternative text.
+        image.decode().then(show, show)
+      }
+    },
+    { rootMargin: '0px 0px -15%' },
+  )
+  document
+    .querySelectorAll('.pixels img')
+    .forEach((image) => observer.observe(image))
+</script>

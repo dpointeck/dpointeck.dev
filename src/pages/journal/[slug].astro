@@ -1,0 +1,103 @@
+---
+import { render } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import { getPosts, isoDate } from '../../posts'
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  return posts.map((post, i) => ({
+    params: { slug: post.id },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }))
+}
+
+const { post, newer, older } = Astro.props
+const { Content } = await render(post)
+const date = isoDate(post.data.date)
+---
+
+<Layout title={post.data.title} description={post.data.metadesc}>
+  <article>
+    <div class="band">
+      <time datetime={date}>{date}</time>
+      <h1 class="long">{post.data.title}</h1>
+    </div>
+    <div class="prose"><Content /></div>
+  </article>
+  <nav class="neighbours" aria-label="More posts">
+    {
+      newer && (
+        <a class="newer" href={`/journal/${newer.id}`}>
+          <small>← Newer</small>
+          {newer.data.title}
+        </a>
+      )
+    }
+    {
+      older && (
+        <a class="older" href={`/journal/${older.id}`}>
+          <small>Older →</small>
+          {older.data.title}
+        </a>
+      )
+    }
+  </nav>
+</Layout>
+
+<script>
+  // The button sits next to the code, not in it, so that it doesn't scroll away.
+  for (const pre of document.querySelectorAll('.prose pre')) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.ariaLive = 'polite'
+    button.textContent = 'Copy'
+    let timer: ReturnType<typeof setTimeout>
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.textContent)
+        button.textContent = 'Copied'
+      } catch {
+        button.textContent = 'Failed'
+      }
+      clearTimeout(timer)
+      timer = setTimeout(() => (button.textContent = 'Copy'), 2000)
+    })
+    const block = document.createElement('div')
+    block.className = 'code'
+    pre.replaceWith(block)
+    block.append(pre, button)
+  }
+
+  // A quick swipe to the left opens the older post, one to the right the newer.
+  let start: { x: number; y: number; time: number } | undefined
+
+  document.addEventListener(
+    'touchstart',
+    (event) => {
+      const touch = event.touches[0]
+      // Code blocks scroll sideways themselves.
+      const inCode = (event.target as Element).closest('pre')
+      start =
+        event.touches.length === 1 && !inCode
+          ? { x: touch.clientX, y: touch.clientY, time: event.timeStamp }
+          : undefined
+    },
+    { passive: true },
+  )
+
+  document.addEventListener(
+    'touchend',
+    (event) => {
+      if (!start) return
+      const x = event.changedTouches[0].clientX - start.x
+      const y = event.changedTouches[0].clientY - start.y
+      const tooSlow = event.timeStamp - start.time > 500
+      start = undefined
+      if (tooSlow || Math.abs(x) < 50 || Math.abs(y) > 100) return
+      document
+        .querySelector<HTMLAnchorElement>(x < 0 ? '.older' : '.newer')
+        ?.click()
+    },
+    { passive: true },
+  )
+</script>

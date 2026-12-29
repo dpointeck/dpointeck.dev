@@ -1,0 +1,68 @@
+---
+import PixelImage from '../../components/PixelImage.astro'
+import PostList from '../../components/PostList.astro'
+import Triangles from '../../components/Triangles.astro'
+import Layout from '../../layouts/Layout.astro'
+import { getPosts } from '../../posts'
+import { projects } from '../../projects'
+import { getLocalePaths, localize } from '../../i18n'
+
+export const getStaticPaths = getLocalePaths
+const { locale } = Astro.props
+const de = locale === 'de'
+
+const posts = await getPosts()
+---
+
+<Layout
+  title={
+    de
+      ? 'Daniel Pointecker - Softwareentwickler'
+      : 'Daniel Pointecker - software dev'
+  }
+  description={
+    de
+      ? 'Servus! Ich bin Daniel, Softwareentwickler aus 🇦🇹. Hier findest du meine Projekte und Beiträge über Webentwicklung und Software'
+      : "Hi there! I'm Daniel a software dev from 🇦🇹. Checkout posts around web development and software engineering"
+  }
+  locale={locale}
+>
+  <div class="band hero">
+    <Triangles class="draw" />
+    <h1>{de ? 'Servus, ich bin Daniel.' : "Hi, I'm Daniel."}</h1>
+    <p>
+      {
+        de
+          ? 'Ich bin Softwareentwickler aus 🇦🇹 mit Schwerpunkt Frontend. Diese Seite ist eine Sammlung von Dingen, die ich ständig vergesse und jedes Mal wieder suchen muss. Wenn etwas Hilfreiches für dich dabei ist, nimm es dir gerne mit.'
+          : "I'm a software developer from 🇦🇹 focused on frontend development. This site is a collection of things I constantly forget and have to search every time I need them. If there's something helpful for you, feel free to grab it."
+      }
+    </p>
+  </div>
+  <section class="split">
+    <h2>{de ? 'Projekte' : 'Projects'}</h2>
+    <ul class="cards">
+      {
+        projects.map(({ id, name, image, [locale]: { tagline, alt } }) => (
+          <li>
+            <a href={`${localize('/projects', locale)}#${id}`}>
+              <PixelImage
+                src={image}
+                alt={alt}
+                sizes="(max-width: 45rem) 90vw, 35vw"
+              />
+              <strong>{name}</strong>
+              <span>{tagline}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <section class="split">
+    <h2>{de ? 'Neueste Beiträge' : 'Latest Posts'}</h2>
+    <div>
+      <PostList posts={posts.slice(0, 3)} />
+      <a class="more" href={localize('/journal', locale)}>{de ? 'Alle Beiträge' : 'View all posts'} →</a>
+    </div>
+  </section>
+</Layout>

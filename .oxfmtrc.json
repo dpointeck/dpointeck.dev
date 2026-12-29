@@ -7,12 +7,5 @@
   "tabWidth": 2,
   "insertFinalNewline": true,
   "sortPackageJson": false,
-  "ignorePatterns": [
-    "_posts/**",
-    "src/routeTree.gen.ts",
-    ".amp/**",
-    "package-lock.json",
-    "pnpm-lock.yaml",
-    "yarn.lock"
-  ]
+  "ignorePatterns": ["_posts/**", ".amp/**"]
 }

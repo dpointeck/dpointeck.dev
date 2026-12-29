@@ -1,0 +1,26 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import { getLocalePaths } from '../../i18n'
+
+export const getStaticPaths = getLocalePaths
+const { locale } = Astro.props
+const de = locale === 'de'
+
+---
+
+<Layout title={de ? 'Impressum' : 'Site Notice'} locale={locale}>
+  <div class="band"><h1>{de ? 'Impressum' : 'Site Notice'}</h1></div>
+  <div class="prose">{de ? (<>
+<h2>Daniel Pointecker</h2>
+<p><b>Über diese Seite:</b> Portfolio & Blog von mir, Daniel Pointecker</p>
+<p><b>Adresse:</b> 4776 Diersbach, Großwaging 10 | Österreich</p>
+<p><b>E-Mail:</b> daniel.pointecker@gmail.com</p>
+</>) : (<>
+    <h2>Daniel Pointecker</h2>
+    <p>
+      <b>Site description:</b> Portfolio & Blog for me - Daniel Pointecker
+    </p>
+    <p><b>Address:</b> 4776 Diersbach, Großwaging 10 | Austria</p>
+    <p><b>E-Mail:</b> daniel.pointecker@gmail.com</p>
+  </>)}</div>
+</Layout>

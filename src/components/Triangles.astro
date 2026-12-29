@@ -1,0 +1,18 @@
+---
+interface Props {
+  class?: string
+}
+---
+
+<svg
+  class:list={['triangles', Astro.props.class]}
+  viewBox="0 0 64 64"
+  fill="none"
+  stroke="currentColor"
+  aria-hidden="true"
+>
+  <path pathLength="1" d="M32 8.58L3.24 55.09h57.52z"></path>
+  <path pathLength="1" d="M32 16L10 50h44z"></path>
+  <path pathLength="1" d="M32 24L18 45h28z"></path>
+  <circle cx="32" cy="38" r="2.5" fill="currentColor" stroke="none"></circle>
+</svg>

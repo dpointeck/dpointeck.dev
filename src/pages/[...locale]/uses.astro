@@ -1,0 +1,33 @@
+---
+import { parse } from 'yaml'
+import source from '../../data/uses.yml?raw'
+import Layout from '../../layouts/Layout.astro'
+import { getLocalePaths } from '../../i18n'
+
+export const getStaticPaths = getLocalePaths
+const { locale } = Astro.props
+const de = locale === 'de'
+
+const uses: Record<'equiptment' | 'software' | 'edc', string[]> = parse(source)
+const sections = [
+  [de ? 'Technik' : 'Tech', uses.equiptment],
+  ['Software', uses.software],
+  [de ? 'Immer dabei' : 'EDC', uses.edc],
+] as const
+---
+
+<Layout title={de ? 'Setup' : 'Uses'} locale={locale}>
+  <div class="band"><h1>{de ? 'Setup' : 'Uses'}</h1></div>
+  {
+    sections.map(([title, items]) => (
+      <section class="split">
+        <h2>{title}</h2>
+        <ul class="items">
+          {items.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Layout>
