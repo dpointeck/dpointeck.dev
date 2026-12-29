@@ -2,7 +2,7 @@
 
 Personal site and journal of Daniel Pointecker, a software developer from
 Austria: www.daniel-pointecker.net. A static Astro site without a client
-framework, built with Bun. See README.md for the commands, posts and deployment.
+framework, built with pnpm. See README.md for the commands, posts and deployment.
 
 ## Structure
 
@@ -31,5 +31,5 @@ framework, built with Bun. See README.md for the commands, posts and deployment.
 
 ## Checks
 
-Run `bun run build`, `bun run lint` and `bun run format:check` after changes.
+Run `pnpm build`, `pnpm lint` and `pnpm format:check` after changes.
 Leave published posts as they are when formatting.

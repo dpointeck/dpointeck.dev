@@ -6,15 +6,15 @@ Personal site and journal of Daniel Pointecker at
 
 ## Development
 
-Needs [Bun](https://bun.sh) and Node.js 22.23.4 or newer.
+Needs Node.js 22.23.4 or newer and [pnpm](https://pnpm.io).
 
 ```bash
-bun install
-bun run dev      # http://localhost:3000
-bun run build    # checks types and builds into dist/
-bun run preview  # serves dist/
-bun run lint
-bun run format
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm build    # checks types and builds into dist/
+pnpm preview  # serves dist/
+pnpm lint
+pnpm format
 ```
 
 ## Posts

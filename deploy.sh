@@ -10,8 +10,8 @@ cd "$(dirname "$0")"
 HOST=${HOST:-dpointeck.com}
 DIR=/var/www/daniel-pointecker
 
-bun install --frozen-lockfile
-bun run build
+pnpm install --frozen-lockfile
+pnpm build
 ssh "$HOST" "test -w $DIR" || { echo "The server isn't set up yet, see the top of deploy.sh." >&2; exit 1; }
 
 # The new assets first and the old ones last, so that no visitor gets a page without its styles.
