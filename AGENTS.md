@@ -16,6 +16,7 @@ framework, built with Bun. See README.md for the commands, posts and deployment.
 - `src/projects.ts`: the projects on the start page and `/projects`.
 - `src/pixelate.ts`, `src/components/PixelImage.astro`: the pixels that images
   start as, in posts and on pages.
+- `src/components/Daniel.astro`: Daniel behind his notebook on the start page.
 - `src/data/uses.yml`: the lists on the uses page.
 - `server/Caddyfile`, `deploy.sh`: hosting.
 

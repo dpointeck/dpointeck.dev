@@ -1,0 +1,188 @@
+---
+// Daniel behind his notebook, a collage of cut-out photos from useflotti.com. With the class `looks`, set
+// by the script, he looks up and winks. He moves in jerks, like a paper puppet.
+import { Image } from 'astro:assets'
+import looks from '../images/daniel-looks.webp'
+import reads from '../images/daniel-reads.webp'
+import winks from '../images/daniel-winks.webp'
+import macbook from '../images/macbook.webp'
+import Triangles from './Triangles.astro'
+
+interface Props {
+  label: string
+}
+const size = {
+  alt: '',
+  widths: [360, 720, 1000],
+  sizes: '21rem',
+  loading: 'eager' as const,
+}
+---
+
+<button type="button" class="daniel" aria-label={Astro.props.label}>
+  <span class="person">
+    <Image class="reads" src={reads} {...size} />
+    <Image class="open" src={looks} {...size} />
+    <Image class="wink" src={winks} {...size} />
+  </span>
+  <span class="notebook">
+    <Image src={macbook} {...size} />
+    <Triangles class="draw" />
+  </span>
+</button>
+
+<script>
+  // He looks up while a mouse is over him, and for a moment when he first comes
+  // into view and after a tap or Enter.
+  const daniel = document.querySelector<HTMLElement>('.daniel')!
+  let mouseOver = false
+  let timer: ReturnType<typeof setTimeout>
+
+  const nudge = () => {
+    daniel.classList.add('looks')
+    clearTimeout(timer)
+    timer = setTimeout(() => daniel.classList.toggle('looks', mouseOver), 2600)
+  }
+  const hover = (over: boolean) => (event: PointerEvent) => {
+    if (event.pointerType !== 'mouse') return
+    mouseOver = over
+    clearTimeout(timer)
+    daniel.classList.toggle('looks', over)
+  }
+  daniel.addEventListener('click', nudge)
+  daniel.addEventListener('pointerenter', hover(true))
+  daniel.addEventListener('pointerleave', hover(false))
+
+  new IntersectionObserver(
+    ([entry], observer) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      nudge()
+    },
+    { threshold: 0.9 },
+  ).observe(daniel)
+</script>
+
+<style>
+  .daniel {
+    display: block;
+    width: min(100%, 17rem);
+    aspect-ratio: 1300 / 1650;
+    margin: 1.5rem auto 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .person,
+  .notebook {
+    position: absolute;
+    display: block;
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* At rest only hair and glasses show above the lid. */
+  .person {
+    top: 0;
+    left: 4.5%;
+    width: 91%;
+    aspect-ratio: 1;
+    transform: translateY(21%);
+    transform-origin: 50% 100%;
+  }
+  .person img {
+    position: absolute;
+    inset: 0;
+  }
+  .open,
+  .wink,
+  .looks .reads {
+    visibility: hidden;
+  }
+  .looks .open {
+    visibility: visible;
+  }
+  .looks .person {
+    transform: none;
+  }
+  .notebook {
+    inset: auto 0 0;
+  }
+  .notebook :global(svg) {
+    position: absolute;
+    top: 25%;
+    left: 38%;
+    width: 24%;
+    color: #fff22e;
+    stroke-width: 2.5;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .person {
+      transition: transform 0.3s steps(3);
+    }
+    .reads {
+      animation: read 3.6s step-end infinite;
+    }
+    .looks .person {
+      animation: wobble 1.9s 0.3s step-end infinite;
+    }
+    .looks .wink {
+      animation: wink 1.9s 0.6s step-end infinite;
+    }
+    .looks .notebook {
+      animation: jolt 0.3s step-end;
+    }
+  }
+  /* Without motion he holds the wink. */
+  @media (prefers-reduced-motion: reduce) {
+    .looks .wink {
+      visibility: visible;
+    }
+  }
+  @media (min-width: 75rem) {
+    .daniel {
+      position: absolute;
+      right: var(--edge);
+      bottom: 0;
+      width: 21rem;
+      margin: 0;
+    }
+  }
+  @keyframes read {
+    40% {
+      transform: rotate(1.2deg);
+    }
+    70% {
+      transform: rotate(-1deg) translateY(0.5%);
+    }
+  }
+  @keyframes wobble {
+    25% {
+      transform: rotate(2.5deg);
+    }
+    55% {
+      transform: rotate(-2deg);
+    }
+  }
+  @keyframes jolt {
+    0% {
+      transform: rotate(-1.5deg);
+    }
+    50% {
+      transform: rotate(1deg);
+    }
+  }
+  @keyframes wink {
+    0% {
+      visibility: visible;
+    }
+    30%,
+    100% {
+      visibility: hidden;
+    }
+  }
+</style>

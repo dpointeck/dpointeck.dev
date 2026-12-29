@@ -1,7 +1,7 @@
 ---
+import Daniel from '../../components/Daniel.astro'
 import PixelImage from '../../components/PixelImage.astro'
 import PostList from '../../components/PostList.astro'
-import Triangles from '../../components/Triangles.astro'
 import Layout from '../../layouts/Layout.astro'
 import { getPosts } from '../../posts'
 import { projects } from '../../projects'
@@ -27,8 +27,7 @@ const posts = await getPosts()
   }
   locale={locale}
 >
-  <div class="band hero">
-    <Triangles class="draw" />
+  <div class="band hero desk">
     <h1>{de ? 'Servus, ich bin Daniel.' : "Hi, I'm Daniel."}</h1>
     <p>
       {
@@ -37,6 +36,7 @@ const posts = await getPosts()
           : "I'm a software developer from 🇦🇹 focused on frontend development. This site is a collection of things I constantly forget and have to search every time I need them. If there's something helpful for you, feel free to grab it."
       }
     </p>
+    <Daniel label={de ? 'Daniel anstupsen' : 'Nudge Daniel'} />
   </div>
   <section class="split">
     <h2>{de ? 'Projekte' : 'Projects'}</h2>

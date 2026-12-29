@@ -205,16 +205,10 @@ time {
   font-size: clamp(1.125rem, 1.6vw, 1.375rem);
   line-height: 1.55;
 }
-.hero .triangles {
-  position: absolute;
-  right: -6vw;
-  bottom: -9vw;
-  width: min(52vw, 42rem);
-  stroke-width: 0.35;
-}
-@media (max-width: 75rem) {
-  .hero .triangles {
-    display: none;
+/* Below the text the notebook stands on the edge of the band. */
+@media (max-width: 74.99rem) {
+  .desk {
+    padding-bottom: 0;
   }
 }
 
