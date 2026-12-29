@@ -1,5 +1,6 @@
 ---
 import PixelImage from '../../components/PixelImage.astro'
+import Band from '../../components/Band.astro'
 import Layout from '../../layouts/Layout.astro'
 import { projects } from '../../projects'
 import { getLocalePaths } from '../../i18n'
@@ -11,7 +12,7 @@ const de = locale === 'de'
 ---
 
 <Layout title={de ? 'Projekte' : 'Projects'} description={de ? 'Software, die ich baue: Flotti und Tika' : 'Software I build: Flotti and Tika'} locale={locale}>
-  <div class="band"><h1>{de ? 'Projekte' : 'Projects'}</h1></div>
+  <Band><h1>{de ? 'Projekte' : 'Projects'}</h1></Band>
   {
     projects.map(({ id, name, stack, url, image, [locale]: { tagline, text, alt } }) => (
       <section class="project" id={id}>

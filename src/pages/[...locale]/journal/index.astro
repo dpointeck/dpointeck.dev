@@ -1,5 +1,6 @@
 ---
 import PostList from '../../../components/PostList.astro'
+import Band from '../../../components/Band.astro'
 import Layout from '../../../layouts/Layout.astro'
 import { getPosts } from '../../../posts'
 import { getLocalePaths } from '../../../i18n'
@@ -13,7 +14,7 @@ const years = [...new Set(posts.map(({ data }) => data.date.getUTCFullYear()))]
 ---
 
 <Layout title="Journal" description={de ? 'Mein Journal über Arbeit und Nebenprojekte' : 'My journal about work and side projects'} locale={locale}>
-  <div class="band hero"><h1>Journal</h1>{de && <p>Die Beiträge sind auf Englisch.</p>}</div>
+  <Band class="hero"><h1>Journal</h1>{de && <p>Die Beiträge sind auf Englisch.</p>}</Band>
   {
     years.map((year) => (
       <section class="split">

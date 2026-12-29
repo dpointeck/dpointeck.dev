@@ -1,0 +1,13 @@
+---
+import Pattern from './Pattern.astro'
+
+interface Props {
+  class?: string
+}
+const path = Astro.url.pathname.replace(/^\/de(?=\/)/, '').replace(/\/$/, '')
+---
+
+<div class:list={['band', Astro.props.class]}>
+  <Pattern path={path} rows={5} />
+  <slot />
+</div>

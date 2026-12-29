@@ -1,6 +1,7 @@
 ---
 import { parse } from 'yaml'
 import source from '../../data/uses.yml?raw'
+import Band from '../../components/Band.astro'
 import Layout from '../../layouts/Layout.astro'
 import { getLocalePaths } from '../../i18n'
 
@@ -17,7 +18,7 @@ const sections = [
 ---
 
 <Layout title={de ? 'Setup' : 'Uses'} locale={locale}>
-  <div class="band"><h1>{de ? 'Setup' : 'Uses'}</h1></div>
+  <Band><h1>{de ? 'Setup' : 'Uses'}</h1></Band>
   {
     sections.map(([title, items]) => (
       <section class="split">

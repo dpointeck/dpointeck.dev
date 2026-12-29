@@ -1,0 +1,49 @@
+---
+// Scatters the triangle of the logo. The path of a page decides where they land,
+// so a link to a post shows the same triangles as the post itself.
+interface Props {
+  path: string
+  rows: number
+  /** The side they gather at. */
+  side?: 'left' | 'right'
+}
+const cols = 14
+const { path, rows, side = 'right' } = Astro.props
+
+let state = 0
+for (const char of path) state = (state * 31 + char.charCodeAt(0)) >>> 0
+// Mulberry32, a small random number generator that repeats for the same start.
+const random = () => {
+  state = (state + 0x6d2b79f5) >>> 0
+  let t = Math.imul(state ^ (state >>> 15), state | 1)
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+  return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32
+}
+
+const triangles = []
+// From the corner where they are densest, so that other sizes keep the shape.
+for (let row = 0; row < 6; row++) {
+  for (let col = 0; col < cols; col++) {
+    const filled = random() < 0.95 * (1 - col / cols) * (1 - row / 6)
+    if (!filled || row >= rows) continue
+    const x = side === 'left' ? col : cols - 1 - col
+    triangles.push({ x, y: rows - 1 - row, col })
+  }
+}
+---
+
+<svg
+  class:list={['pattern', side]}
+  viewBox={`0 0 ${cols} ${rows}`}
+    fill="currentColor"
+  aria-hidden="true"
+>
+  {
+    triangles.map(({ x, y, col }) => (
+      <path
+        d={`M${x + 0.5} ${y + 0.12}l.44 .74h-.88z`}
+        style={`--col: ${col}`}
+      />
+    ))
+  }
+</svg>

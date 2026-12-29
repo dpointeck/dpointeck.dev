@@ -1,5 +1,7 @@
 ---
 import { render } from 'astro:content'
+import Band from '../../components/Band.astro'
+import Pattern from '../../components/Pattern.astro'
 import Layout from '../../layouts/Layout.astro'
 import { getPosts, isoDate } from '../../posts'
 
@@ -18,16 +20,17 @@ const date = isoDate(post.data.date)
 
 <Layout title={post.data.title} description={post.data.metadesc}>
   <article>
-    <div class="band">
+    <Band>
       <time datetime={date}>{date}</time>
       <h1 class="long">{post.data.title}</h1>
-    </div>
+    </Band>
     <div class="prose"><Content /></div>
   </article>
   <nav class="neighbours" aria-label="More posts">
     {
       newer && (
         <a class="newer" href={`/journal/${newer.id}`}>
+          <Pattern path={`/journal/${newer.id}`} rows={3} side="left" />
           <small>← Newer</small>
           {newer.data.title}
         </a>
@@ -36,6 +39,7 @@ const date = isoDate(post.data.date)
     {
       older && (
         <a class="older" href={`/journal/${older.id}`}>
+          <Pattern path={`/journal/${older.id}`} rows={3} />
           <small>Older →</small>
           {older.data.title}
         </a>

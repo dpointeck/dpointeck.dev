@@ -1,4 +1,5 @@
 ---
+import Band from '../../components/Band.astro'
 import Layout from '../../layouts/Layout.astro'
 import { getLocalePaths } from '../../i18n'
 
@@ -9,7 +10,7 @@ const de = locale === 'de'
 ---
 
 <Layout title={de ? 'Impressum' : 'Site Notice'} locale={locale}>
-  <div class="band"><h1>{de ? 'Impressum' : 'Site Notice'}</h1></div>
+  <Band><h1>{de ? 'Impressum' : 'Site Notice'}</h1></Band>
   <div class="prose">{de ? (<>
 <h2>Daniel Pointecker</h2>
 <p><b>Über diese Seite:</b> Portfolio & Blog von mir, Daniel Pointecker</p>

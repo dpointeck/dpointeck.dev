@@ -21,8 +21,10 @@ framework, built with Bun. See README.md for the commands, posts and deployment.
 
 ## Styling
 
-- Every page opens with a `.band` that holds its `h1`: yellow in light mode,
-  green in dark mode. Colors are `light-dark()` variables on `:root`.
+- Every page opens with a `Band` that holds its `h1`: yellow in light mode,
+  green in dark mode. `Pattern` scatters the logo's triangles in it, by the path
+  of the page, and links between posts show the triangles of their post.
+- Colors are `light-dark()` variables on `:root`.
 - Fonts are Greycliff for text and Codesaver for code and dates.
 - Keep existing URLs working. They have no trailing slash.
 

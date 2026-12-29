@@ -26,6 +26,7 @@
   color-scheme: light dark;
 
   --band: light-dark(#fff22e, #064e3b);
+  --band-shade: light-dark(#f3e300, #075b45);
   --on-band: light-dark(#171717, #f4fbf7);
   --paper: light-dark(#fdfdf9, #0b1210);
   --ink: light-dark(#171717, #eef3f0);
@@ -181,6 +182,10 @@ time {
   background: var(--band);
   color: var(--on-band);
 }
+.band > :not(svg) {
+  position: relative;
+  width: fit-content;
+}
 .band h1 {
   margin-left: -0.04em;
   font-size: clamp(3.25rem, 11vw, 9rem);
@@ -200,10 +205,6 @@ time {
   font-size: clamp(1.125rem, 1.6vw, 1.375rem);
   line-height: 1.55;
 }
-.hero h1,
-.hero p {
-  position: relative;
-}
 .hero .triangles {
   position: absolute;
   right: -6vw;
@@ -214,6 +215,28 @@ time {
 @media (max-width: 75rem) {
   .hero .triangles {
     display: none;
+  }
+}
+
+/* The triangles in the corner of the band. They spin under the pointer. */
+.band .pattern {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(14 * clamp(1.25rem, 3.6vw, 3.25rem));
+  color: var(--band-shade);
+}
+.pattern path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .band .pattern path {
+    transition: rotate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .band .pattern path:hover {
+    rotate: 180deg;
+    transition-duration: 0.15s;
   }
 }
 
@@ -470,12 +493,15 @@ time {
 
 .neighbours {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: clamp(3.5rem, 8vw, 6rem);
   border-block: 1px solid var(--line);
 }
 .neighbours a {
-  padding: 1.5rem var(--edge) 1.75rem;
+  --cell: min(3.4vw, 1.75rem);
+  position: relative;
+  overflow: clip;
+  padding: calc(var(--cell) * 3 + 1.25rem) var(--edge) 1.75rem;
   font-weight: 500;
   line-height: 1.4;
   text-decoration: none;
@@ -483,6 +509,38 @@ time {
 .neighbours a:hover {
   background: var(--band);
   color: var(--on-band);
+}
+/* Triangles that point to the post, and lean that way under the pointer */
+.neighbours .pattern {
+  position: absolute;
+  top: 0;
+  width: calc(14 * var(--cell));
+  color: var(--mark);
+}
+.neighbours a:hover .pattern {
+  color: var(--on-band);
+}
+.neighbours .left {
+  --lean: -0.3px;
+  left: 0;
+}
+.neighbours .right {
+  --lean: 0.3px;
+  right: 0;
+}
+.neighbours .left path {
+  rotate: -90deg;
+}
+.neighbours .right path {
+  rotate: 90deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .neighbours path {
+    transition: translate 0.35s calc((14 - var(--col)) * 18ms);
+  }
+  .neighbours a:hover path {
+    translate: var(--lean);
+  }
 }
 .neighbours small {
   display: block;
@@ -493,6 +551,10 @@ time {
   grid-column: 2;
   border-left: 1px solid var(--line);
   text-align: right;
+}
+.neighbours a:only-child {
+  grid-column: 1 / -1;
+  border-left: 0;
 }
 
 footer {
