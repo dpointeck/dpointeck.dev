@@ -36,6 +36,7 @@
   --mark: light-dark(#fff22e, #0a6b51);
 
   --edge: clamp(1.25rem, 5vw, 5rem);
+  --air: clamp(4.5rem, 11vw, 10rem);
   --aside: clamp(9rem, 22vw, 20rem);
   --mono: Codesaver, Menlo, Consolas, monospace;
 }
@@ -304,11 +305,21 @@ time {
   text-decoration: none;
 }
 
-/* Projects */
+/* Projects. The screenshots are dense, so they get plenty of space around them. */
+.showcase {
+  padding: var(--air) var(--edge) 0;
+}
+.showcase h2 {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  font-size: 1.375rem;
+}
+.showcase + .split {
+  padding-top: var(--air);
+}
 .cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem clamp(1.25rem, 3vw, 2.5rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4rem clamp(2.5rem, 7vw, 7rem);
   padding: 0;
   list-style: none;
 }
@@ -318,8 +329,8 @@ time {
 }
 .cards strong {
   display: block;
-  margin-top: 0.9rem;
-  font-size: 1.25rem;
+  margin-top: 1.75rem;
+  font-size: 1.5rem;
   line-height: 1.4;
 }
 .cards a:hover strong {
@@ -335,8 +346,8 @@ time {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   align-items: center;
-  gap: 1.75rem clamp(2rem, 5vw, 5rem);
-  padding: clamp(2.5rem, 6vw, 5.5rem) var(--edge) 0;
+  gap: 2.5rem clamp(3rem, 8vw, 8rem);
+  padding: var(--air) var(--edge) 0;
 }
 .project h2 {
   font-size: clamp(2.25rem, 4.5vw, 3.75rem);
@@ -345,9 +356,10 @@ time {
 }
 .project p {
   max-width: 34rem;
-  margin-top: 1.1rem;
+  margin-top: 1.75rem;
 }
 .project .tagline {
+  margin-top: 1rem;
   font-size: 1.25rem;
   font-weight: 500;
   line-height: 1.4;
@@ -361,7 +373,7 @@ time {
     grid-template-columns: minmax(0, 1fr);
   }
 }
-@media (max-width: 32rem) {
+@media (max-width: 45rem) {
   .cards {
     grid-template-columns: minmax(0, 1fr);
   }

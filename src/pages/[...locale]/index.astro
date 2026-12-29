@@ -38,7 +38,7 @@ const posts = await getPosts()
     </p>
     <Daniel label={de ? 'Daniel anstupsen' : 'Nudge Daniel'} />
   </div>
-  <section class="split">
+  <section class="showcase">
     <h2>{de ? 'Projekte' : 'Projects'}</h2>
     <ul class="cards">
       {
@@ -48,7 +48,7 @@ const posts = await getPosts()
               <PixelImage
                 src={image}
                 alt={alt}
-                sizes="(max-width: 45rem) 90vw, 35vw"
+                sizes="(max-width: 45rem) 90vw, 42vw"
               />
               <strong>{name}</strong>
               <span>{tagline}</span>
